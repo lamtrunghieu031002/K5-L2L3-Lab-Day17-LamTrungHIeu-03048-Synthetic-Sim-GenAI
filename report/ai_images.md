@@ -1,7 +1,32 @@
 # Ảnh sinh bằng AI
 
-- Model / công cụ:
-- Prompt (ghi các prompt đã dùng):
-- Số ảnh sinh ra:            Số ảnh giữ lại:
+- Model / công cụ: Stable Diffusion 1.5 (`stable-diffusion-v1-5/stable-diffusion-v1-5`, CreativeML OpenRAIL-M) chạy bằng `diffusers` 0.43 **trên CPU** (laptop, không có GPU dùng được), script `scripts/gen_local.py`. Ảnh 768×432, seed cố định `1700 + nhóm×100 + i`.
+  - Ảnh `g1_01`: scheduler DPMSolverMultistep, 20 bước, guidance 7.5 (~7 phút/ảnh trên CPU).
+  - 35 ảnh còn lại: thêm **LCM-LoRA** (`latent-consistency/lcm-lora-sdv1-5`), LCMScheduler, 6 bước, guidance 1.5 (~130 giây/ảnh). Chọn LCM để kịp sinh trên CPU; guidance thấp nên negative prompt tác dụng yếu hơn.
+  - Prompt, seed, số bước, scheduler và ảnh nào giữ/bỏ (kèm lý do) của từng ảnh lưu trong `ai_images/provenance.json`.
+  - Notebook `scripts/colab_sinh_anh_ai.ipynb` là phương án GPU trên Colab (cùng prompt), không dùng cho lô này.
+- Prompt (ghi các prompt đã dùng): mỗi nhóm có 2 biến thể, chạy luân phiên; mọi prompt đều được nối thêm hậu tố
+  `, realistic dashcam photo, forward-facing camera mounted on car hood, eye level, wide angle, photorealistic, sharp focus, 4k`.
+  - Negative prompt: `cartoon, illustration, painting, 3d render, anime, deformed, distorted body, extra limbs, missing legs, warped wheels, melted car, duplicate, blurry, lowres, watermark, text, logo, aerial view, top-down view`
+  - G1 (trẻ em ló ra sau xe buýt): `child stepping out from behind a parked yellow city bus on a Vietnamese residential street, motorbikes parked on sidewalk, daytime` / `small schoolboy running into the road from behind a stopped bus in Vietnam, narrow street with shophouses, afternoon`
+  - G2 (đêm mưa): `Hanoi street at night, heavy rain, pedestrian with umbrella crossing the road in front of the car, wet road reflections, street lights` / `rainy night in Ho Chi Minh City, person in raincoat crossing street at crosswalk, cars and a bus ahead, glowing reflections on wet asphalt`
+  - G3 (phố hẹp, xe đỗ, người đi bộ):
+    - vòng 1: `narrow Vietnamese alley, parked cars along the wall, several people walking, daytime, tube houses, electric wires overhead` / `busy small street in Hanoi old quarter, parked car and van, pedestrians and street vendors, bright daylight`
+    - vòng 2 (g3_07–08, vì vòng 1 ra nhiều phố trống): `pedestrians walking right in front of the car in a narrow Vietnamese street, parked cars on both sides close to camera, daytime` / `close view of people crossing a small Hanoi street between a parked white car and a van, shophouses, daylight`
+  - G4 (sương mù, ngược sáng):
+    - vòng 1: `Vietnamese highway in dense fog, a bus and cars ahead with tail lights, person walking on the roadside, early morning` / `Vietnamese city road at sunset, strong backlight sun glare, silhouettes of pedestrians crossing, cars and a bus ahead`
+    - vòng 2 (g4_07–10, vì vòng 1 ra toàn đường trống): `Vietnamese city street in dense fog, a city bus close ahead with tail lights on, pedestrians crossing the road in the fog in front of the car` / `Vietnamese city street at sunset with strong sun glare, pedestrians crossing the zebra crossing right in front of the car, a bus and cars waiting nearby`
+  - G5 (giờ cao điểm, đông xe): `crowded Vietnamese city street at rush hour, city buses, cars, many pedestrians and motorbike riders, evening` / `traffic jam in Ho Chi Minh City at rush hour, bus in front, cars on both sides, people crossing between vehicles`
+- Số ảnh sinh ra: 36 (6 ảnh × 5 nhóm + 4 ảnh G4 và 2 ảnh G3 sinh thêm)            Số ảnh giữ lại: 24 (G1 5, G2 5, G3 5, G4 4, G5 5)
+  - Bỏ 12 ảnh: g1_02 (chỉ có ô tô, không có trẻ em/xe buýt), g2_01 (phố đêm không có vật nào), g3_01 (người quá nhỏ), g3_03, g3_05 (phố trống), g4_01, g4_02, g4_04, g4_06 (đường trống hoặc xe chỉ vài pixel), g4_03 (xe chỉ là 2 đốm đèn < 20 px), g4_09 (chỉ có đèn và sương), g5_05 (chỉ còn vệt đèn phơi sáng, không thấy xe).
+- Box: gán sơ bộ bằng YOLO11x (`scripts/prelabel_ai.py`, COCO person→`person`, car/truck→`car`, bus→`bus`, bỏ box < 20 px, ra `ai_images/boxes_auto.xml`), sau đó rà và sửa tay từng ảnh trong `out/label_ai.html` (thêm vật bị sót, chỉnh box cho sát, bật `occluded`, bỏ xe máy/xe đạp), kết quả cuối là `ai_images/boxes.xml`.
 - Lỗi thường gặp ở ảnh AI:
+  - **Không làm đúng quan hệ không gian trong prompt.** "Trẻ em ló ra từ sau xe buýt" không ảnh nào đúng: trẻ em đứng giữa đường hoặc trước xe buýt, không bị che (g1_03, g1_04, g1_06). Đây lại đúng là tình huống CARLA đang thiếu.
+  - **Bỏ sót vật được yêu cầu.** 12/36 ảnh phải bỏ vì thiếu vật của kịch bản hoặc vật quá nhỏ để gán. G4 "highway in fog" cho ra toàn đường cao tốc trống; G2 không ảnh nào có ô/áo mưa hay xe buýt; g1_02 không có người. Phải viết lại prompt, đặt vật "close ahead / right in front of the car" mới có vật (g4_07, g3_07, g3_08).
+  - **Phong cách lệch khỏi ảnh camera hành trình.** G2 thành ảnh nghệ thuật: neon bão hoà, bokeh, mặt đường loang màu, không thấy hạt mưa; g5_05 thành ảnh phơi sáng vệt đèn. G1, G5 có motion blur giả. Ảnh rõ, đều màu, tương phản cao kiểu ảnh stock.
+  - **Hình học sai.** Xe buýt dài bất thường, giống tàu điện (g5_06); hai xe buýt giống hệt nhau (g1_01); biển số và chữ trên xe là ký tự vô nghĩa; người ở xa bị nhoè thành vệt, khó quyết định có gán box không; xe máy và người lái dính vào nhau.
+  - **Không có góc camera thật.** Prompt ghi "dashcam" nhưng nhiều ảnh là góc người đi bộ hoặc chụp từ trên cao (g5_02, g5_06), không có nắp capô, đường chân trời không cố định.
 - So với ảnh CARLA, ảnh AI hơn gì và kém gì:
+  - **Hơn:** nền đa dạng và giống Việt Nam hơn nhiều (nhà ống, cây xanh, xe máy, phố đông); có trẻ em, nhiều người cùng lúc, nhiều kiểu quần áo, trong khi CARLA dùng một người đi bộ cho cả 30 ảnh; có các điều kiện CARLA chưa làm được trong lô (sương mù, ngược sáng, đường ướt ban đêm, giờ cao điểm); mật độ xe và người trong ảnh cao (g5_02 có hơn 12 xe nhìn thấy, CARLA chỉ 7/30 ảnh thấy xe con).
+  - **Kém:** không có nhãn sẵn, phải gán box (YOLO + sửa tay) nên tốn công và có sai số, còn CARLA có box, mask và visibility chính xác theo pixel; không kiểm soát được bố cục (vị trí, khoảng cách, góc buýt, che khuất) như kịch bản S-01, tỉ lệ ảnh dùng được chỉ 24/36; không có LiDAR/semantic, không tái lập theo thời gian (không có chuỗi frame cho pha "khuất → ló ra"); vật thể có hình dạng sai mà model detector có thể học nhầm; ánh sáng/màu đẹp kiểu ảnh stock, không giống cảm biến camera thật.
+  - **Kết luận:** dùng ảnh AI để bổ sung đa dạng nền, người và thời tiết; dùng CARLA cho các ca cần kiểm soát hình học và nhãn chính xác (che khuất sau buýt, khoảng cách). Ảnh AI nên được lọc bằng tay và gán nhãn lại trước khi đưa vào train.

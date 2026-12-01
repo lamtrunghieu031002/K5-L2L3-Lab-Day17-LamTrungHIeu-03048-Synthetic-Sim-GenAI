@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hướng dẫn Lab Day 17 · Dữ liệu mô phỏng & ảnh AI</title>
+<style>
+  :root{
+    --bg:#f7f7f5; --card:#fff; --ink:#1d1d1f; --muted:#5f6368; --line:#e3e3df;
+    --accent:#2f6fde; --accent-soft:#e8f0fd; --ok:#1e8e3e; --ok-soft:#e6f4ea;
+    --bad:#c5221f; --bad-soft:#fce8e6; --warn:#a15c00; --warn-soft:#fef4e0;
+    --code:#f1f1ee;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#17181a; --card:#212225; --ink:#e8e8e6; --muted:#a0a3a8; --line:#34363a;
+      --accent:#7aa7ff; --accent-soft:#22304a; --ok:#6fcf8a; --ok-soft:#1f3326;
+      --bad:#ff8a80; --bad-soft:#3d2422; --warn:#f2b45c; --warn-soft:#3a2e1a;
+      --code:#2a2b2f;
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:980px;margin:0 auto;padding:32px 20px 80px}
+  header h1{font-size:1.9rem;margin:0 0 4px}
+  header p{color:var(--muted);margin:0}
+  nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);
+    margin:20px -20px 0;padding:10px 20px;display:flex;gap:6px;flex-wrap:wrap}
+  nav a{font-size:.88rem;text-decoration:none;color:var(--ink);padding:4px 10px;border-radius:999px;
+    border:1px solid var(--line);background:var(--card)}
+  nav a:hover{border-color:var(--accent);color:var(--accent)}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-top:22px}
+  h2{margin:0 0 12px;font-size:1.35rem;display:flex;align-items:center;gap:10px}
+  h2 .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;
+    background:var(--accent);color:#fff;font-size:.95rem}
+  h3{font-size:1.05rem;margin:20px 0 8px}
+  table{width:100%;border-collapse:collapse;margin:8px 0;font-size:.95rem}
+  th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:.85rem}
+  td.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+  code{background:var(--code);padding:1px 6px;border-radius:5px;font-size:.88em}
+  .cmd{position:relative;background:var(--code);border-radius:8px;padding:10px 14px;margin:8px 0;
+    font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-x:auto}
+  .cmd button{position:absolute;top:6px;right:6px;font-size:.75rem;border:1px solid var(--line);
+    background:var(--card);color:var(--ink);border-radius:6px;padding:2px 8px;cursor:pointer}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .stat{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .stat b{display:block;font-size:1.4rem}
+  .stat span{color:var(--muted);font-size:.88rem}
+  .note{border-left:4px solid var(--accent);background:var(--accent-soft);padding:10px 14px;border-radius:6px;margin:12px 0}
+  .warn{border-left-color:var(--warn);background:var(--warn-soft)}
+  .bad{border-left-color:var(--bad);background:var(--bad-soft)}
+  .good{border-left-color:var(--ok);background:var(--ok-soft)}
+  .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+  .flow div{border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--bg);font-size:.92rem}
+  .flow i{color:var(--muted);font-style:normal}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+  .pair figure{margin:0}
+  .pair img{width:100%;border-radius:8px;border:1px solid var(--line);display:block}
+  .pair figcaption{font-size:.82rem;color:var(--muted);margin-top:4px}
+  .cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .cmp > div{border-radius:8px;padding:10px 14px;font-size:.94rem}
+  .tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:4px}
+  ul.check{list-style:none;padding:0;margin:0}
+  ul.check li{padding:6px 0;border-bottom:1px dashed var(--line)}
+  ul.check label{display:flex;gap:10px;cursor:pointer;align-items:flex-start}
+  ul.check input{margin-top:5px;width:17px;height:17px;accent-color:var(--ok)}
+  ul.check input:checked + span{color:var(--muted);text-decoration:line-through}
+  .progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 14px}
+  .progress div{height:100%;background:var(--ok);width:0;transition:width .3s}
+  .muted{color:var(--muted)}
+  @media (max-width:640px){.pair,.cmp{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Lab Day 17 · Dữ liệu mô phỏng &amp; ảnh AI</h1>
+  <p>Bài cá nhân · Mở <b>08:00 01/12/2026</b> · Đóng <b>12:00 02/12/2026</b></p>
+</header>
+
+<nav>
+  <a href="#tongquan">Tổng quan</a>
+  <a href="#diem">Chấm điểm</a>
+  <a href="#b0">0 · Chuẩn bị</a>
+  <a href="#b1">1 · Review CARLA</a>
+  <a href="#b2">2 · Sinh ảnh AI</a>
+  <a href="#b3">3 · Gán nhãn</a>
+  <a href="#b4">4 · Report &amp; nộp</a>
+  <a href="#checklist">Checklist</a>
+</nav>
+
+<!-- TỔNG QUAN -->
+<section id="tongquan">
+  <h2>Bài lab yêu cầu bạn làm gì?</h2>
+  <p>Bạn đóng vai người <b>kiểm tra chất lượng dữ liệu</b> cho mô hình nhận diện <code>person</code>, <code>car</code>, <code>bus</code> trên xe tự lái. Có 2 phần, mỗi phần 50 điểm:</p>
+  <div class="grid">
+    <div class="stat"><b>Phần 1 · 50đ</b><span>Đánh giá 30 ảnh CARLA (ảnh mô phỏng có sẵn) và nhãn của chúng, rồi đề xuất cách sửa kịch bản mô phỏng.</span></div>
+    <div class="stat"><b>Phần 2 · 50đ</b><span>Tự sinh 20–30 ảnh bằng AI cho các tình huống CARLA còn thiếu (bối cảnh Việt Nam), gán box và viết report.</span></div>
+  </div>
+  <div class="flow">
+    <div>Đọc kịch bản S-01</div><i>→</i>
+    <div>Review 30 ảnh CARLA</div><i>→</i>
+    <div>Tổng kết lô</div><i>→</i>
+    <div>Sinh 20–30 ảnh AI</div><i>→</i>
+    <div>Gán box → <code>boxes.xml</code></div><i>→</i>
+    <div>Report AI</div><i>→</i>
+    <div>Push &amp; nộp link</div>
+  </div>
+
+  <h3>Sản phẩm phải nộp (trong repo fork, public)</h3>
+  <table>
+    <tr><th>File / thư mục</th><th>Nội dung</th></tr>
+    <tr><td><code>report/carla_review.md</code></td><td>30 ảnh × 3 dòng nhận xét + phần Tổng kết cả lô</td></tr>
+    <tr><td><code>ai_images/*.png</code></td><td>20–30 ảnh AI, đặt tên <code>g1_01.png</code>, <code>g2_01.png</code>…</td></tr>
+    <tr><td><code>ai_images/boxes.xml</code></td><td>File nhãn box xuất từ công cụ gán nhãn</td></tr>
+    <tr><td><code>report/ai_images.md</code></td><td>Model, prompt, số ảnh sinh/giữ, lỗi thường gặp, so sánh với CARLA</td></tr>
+  </table>
+</section>
+
+<!-- ĐIỂM -->
+<section id="diem">
+  <h2>Chấm điểm</h2>
+  <table>
+    <tr><th>Mục</th><th style="text-align:right">Điểm</th></tr>
+    <tr><td>Nhận xét từng ảnh CARLA và nhãn, cụ thể, đúng với ảnh</td><td class="num">35</td></tr>
+    <tr><td>Tổng kết lô và đề xuất kịch bản</td><td class="num">15</td></tr>
+    <tr><td>20–30 ảnh AI, đủ 5 nhóm kịch bản</td><td class="num">15</td></tr>
+    <tr><td>Box đủ, đúng lớp, sát vật</td><td class="num">25</td></tr>
+    <tr><td>Ghi model, prompt, nhận xét ảnh AI</td><td class="num">10</td></tr>
+    <tr><th>Tổng</th><th style="text-align:right">100</th></tr>
+  </table>
+  <div class="note">Hai mục nặng nhất là <b>nhận xét từng ảnh CARLA (35đ)</b> và <b>box ảnh AI (25đ)</b>. Dành phần lớn thời gian cho hai việc này.</div>
+</section>
+
+<!-- BƯỚC 0 -->
+<section id="b0">
+  <h2><span class="n">0</span> Chuẩn bị</h2>
+  <ol>
+    <li>Fork repo trên GitHub, giữ <b>public</b>. (Repo hiện tại của bạn có vẻ đã là bản clone; kiểm tra <code>git remote -v</code> trỏ về repo fork của bạn.)</li>
+    <li>Tạo môi trường Python 3.12 và cài thư viện:</li>
+  </ol>
+  <div class="cmd">python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt</div>
+  <p class="muted">Windows PowerShell: <code>.\.venv\Scripts\Activate.ps1</code></p>
+  <ol start="3"><li>Đọc kỹ <code>SCENARIO.md</code>: đây là “chuẩn” để đối chiếu khi review.</li></ol>
+
+  <h3>Kịch bản S-01 (giá trị <u>yêu cầu</u>) — dùng để so với ảnh thật</h3>
+  <table>
+    <tr><th>Nhóm</th><th>Yêu cầu</th><th>Khi xem ảnh, hỏi</th></tr>
+    <tr><td>Thời điểm</td><td>Mặt trời −8° (chập tối)</td><td>Ảnh có thật sự là chập tối / đêm?</td></tr>
+    <tr><td>Thời tiết</td><td>Mưa 42, mây 66, sương 12</td><td>Có thấy mưa, mặt đường ướt, phản chiếu?</td></tr>
+    <tr><td>Mật độ</td><td>Tối đa 40 xe, 20 người</td><td>Đường có đông không hay vắng tanh?</td></tr>
+    <tr><td>Camera</td><td>Trên xe, cao 1,6 m, pitch −5°, FOV 90°, 960×540</td><td>Góc nhìn có giống dashcam?</td></tr>
+    <tr><td>Xe buýt</td><td>Cách ~10–12 m, gần như ngang đường</td><td>Buýt có xuất hiện? Đặt đúng vị trí, hướng?</td></tr>
+    <tr><td>Người đi bộ</td><td>Băng ngang trước buýt; đôi khi có người khuất sau buýt</td><td>Có người không? Có đa dạng (dáng, quần áo)?</td></tr>
+    <tr><td>Xe khác</td><td>Một xe con phía trước + xe chạy tự do</td><td>Có xe con phía trước không?</td></tr>
+  </table>
+</section>
+
+<!-- BƯỚC 1 -->
+<section id="b1">
+  <h2><span class="n">1</span> Review 30 ảnh CARLA <span class="muted" style="font-size:.9rem;font-weight:400">(50 điểm)</span></h2>
+  <p>Mở <code>report/carla_review.md</code> trong VS Code, bấm <b>Open Preview</b> (<code>Ctrl+Shift+V</code>) để thấy ảnh. Mỗi ảnh có <b>ảnh gốc</b> và <b>ảnh overlay nhãn</b> (box + mask + lớp + id + visibility).</p>
+
+  <div class="pair">
+    <figure><img src="data/class_pack/road/qc/rgb/0043cbf5.png" alt="Ảnh gốc 0043cbf5"><figcaption>Ảnh gốc · <code>data/class_pack/road/qc/rgb/0043cbf5.png</code></figcaption></figure>
+    <figure><img src="labels_carla/overlay/0043cbf5.png" alt="Overlay nhãn 0043cbf5"><figcaption>Overlay nhãn · <code>labels_carla/overlay/0043cbf5.png</code></figcaption></figure>
+  </div>
+
+  <h3>Mỗi ảnh điền 3 dòng</h3>
+  <table>
+    <tr><th>Dòng</th><th>Viết gì</th></tr>
+    <tr><td><b>Hiện trạng</b></td><td>Ánh sáng, thời tiết, vật thể thấy được, che khuất, chỗ trông không thật; <b>so với S-01 đúng hay sai</b> ở điểm nào.</td></tr>
+    <tr><td><b>Nhận xét nhãn</b></td><td>Box/mask có sát vật không; vật nào quá nhỏ hoặc visibility thấp → nên giữ hay lọc; có vật thấy mà <b>thiếu nhãn</b> không; có nhãn sai lớp không.</td></tr>
+    <tr><td><b>Cần cải thiện kịch bản</b></td><td>Tham số nào nên đổi và <b>đổi thành giá trị gì</b> (vd: mưa 42 → 80, thêm wetness, đổi vị trí buýt…).</td></tr>
+  </table>
+
+  <div class="cmp">
+    <div style="background:var(--bad-soft)"><span class="tag" style="color:var(--bad)">Chưa đạt</span><br>“Ảnh tối, cần sáng hơn.”</div>
+    <div style="background:var(--ok-soft)"><span class="tag" style="color:var(--ok)">Đạt</span><br>“Cột cầu che gần hết người đi bộ, chỉ còn thấy đầu. Nên giữ ảnh này làm ca che khuất nhưng thêm vài frame người đã ló ra một nửa.”</div>
+  </div>
+
+  <h3>Mẹo xem nhãn</h3>
+  <ul>
+    <li>Nguồn nhãn đúng là thư mục <code>labels_carla/</code> — xem <code>overlay/</code> cho nhanh; số liệu chi tiết trong <code>labels_carla/objects.json</code> (<code>class</code>, <code>bbox_xywh</code>, <code>visibility</code>).</li>
+    <li><code>bbox_xywh = null</code> nghĩa là vật bị che hoàn toàn. Visibility thấp (vd &lt; 0.2) → cân nhắc lọc hoặc gắn cờ occluded.</li>
+    <li>Ảnh trong <code>instance/</code>, <code>class/</code> trông gần như đen là bình thường (giá trị pixel nhỏ).</li>
+  </ul>
+  <div class="note bad"><b>Không dùng</b> <code>data/class_pack/road/qc/v1.json</code> — đó là nhãn cũ có lỗi.</div>
+
+  <h3>Những điểm nên soi ở mọi ảnh</h3>
+  <ul>
+    <li>Xe buýt có xuất hiện, đặt hợp lý (khoảng cách, hướng ngang đường)?</li>
+    <li>Người đi bộ: có hay không, có băng qua trước buýt, có đa dạng không, có bị che?</li>
+    <li>Mưa và mặt đường: thấy giọt mưa, vệt nước, phản chiếu đèn không?</li>
+    <li>Mật độ giao thông có khớp “tối đa 40 xe, 20 người”?</li>
+    <li>Nền cảnh có lặp lại giữa các ảnh (cùng góc phố, cùng toà nhà)?</li>
+  </ul>
+  <div class="note warn">Đừng chép một câu cho cả lô — điểm 35 là cho nhận xét <b>riêng từng ảnh</b>, cụ thể, đúng với ảnh.</div>
+
+  <h3>Tổng kết cả lô (cuối file, 15đ)</h3>
+  <ul>
+    <li><b>3 vấn đề lặp lại nhiều nhất</b> (nên kèm số ảnh, vd “18/30 ảnh không thấy mưa”).</li>
+    <li><b>Tình huống còn thiếu</b> (vd trẻ em, sương mù, giờ đông, bối cảnh VN…).</li>
+    <li><b>Đề xuất kịch bản cho lần chạy sau</b> với tham số cụ thể.</li>
+  </ul>
+</section>
+
+<!-- BƯỚC 2 -->
+<section id="b2">
+  <h2><span class="n">2</span> Sinh ảnh AI <span class="muted" style="font-size:.9rem;font-weight:400">(15 điểm cho số lượng &amp; đủ nhóm)</span></h2>
+  <p>Sinh <b>20–30 ảnh</b> góc nhìn dashcam, bối cảnh Việt Nam, chia 5 nhóm, <b>mỗi nhóm ≥ 4 ảnh</b>. Dùng công cụ nào cũng được (Stable Diffusion, Gemini, ChatGPT, Midjourney…).</p>
+  <table>
+    <tr><th>Mã</th><th>Kịch bản</th><th>Prompt gợi ý</th></tr>
+    <tr><td>G1</td><td>Trẻ em ló ra từ sau xe buýt đỗ</td><td><code>dashcam photo, Vietnamese residential street, child stepping out from behind a parked bus</code></td></tr>
+    <tr><td>G2</td><td>Đêm mưa, người băng qua đường</td><td><code>dashcam photo, Hanoi street at night, heavy rain, pedestrian crossing, wet road reflections</code></td></tr>
+    <tr><td>G3</td><td>Ngõ hẹp ban ngày, nhiều người &amp; xe đỗ</td><td><code>dashcam photo, narrow Vietnamese alley, parked cars, people walking, daytime</code></td></tr>
+    <tr><td>G4</td><td>Sương mù hoặc ngược sáng</td><td><code>dashcam photo, Vietnamese road in dense fog, bus and cars ahead, person on roadside</code></td></tr>
+    <tr><td>G5</td><td>Giờ tan tầm đông đúc</td><td><code>dashcam photo, crowded Vietnamese city street at rush hour, buses, cars, pedestrians</code></td></tr>
+  </table>
+  <ul>
+    <li>Đặt tên theo nhóm: <code>g1_01.png</code>, <code>g1_02.png</code>, … <code>g5_05.png</code>, chép vào <code>ai_images/</code>.</li>
+    <li><b>Loại ảnh hỏng nặng</b> (người/xe biến dạng, không phải góc nhìn đường) và <b>ghi lại số ảnh đã loại</b>.</li>
+    <li>Được sửa prompt hay thêm nhóm — miễn ghi lại trong report. <b>Lưu lại mọi prompt bạn dùng.</b></li>
+  </ul>
+
+  <h3>Tuỳ chọn: Stable Diffusion trên Google Colab (miễn phí)</h3>
+  <p>Runtime → Change runtime type → <b>T4 GPU</b>, rồi chạy:</p>
+  <div class="cmd">!pip install -q diffusers transformers accelerate
+import torch, os
+from diffusers import StableDiffusionPipeline
+
+pipe = StableDiffusionPipeline.from_pretrained(
+    "stable-diffusion-v1-5/stable-diffusion-v1-5", torch_dtype=torch.float16).to("cuda")
+prompts = {
+    "g1": "dashcam photo, Vietnamese residential street, child stepping out from behind a parked bus",
+    "g2": "dashcam photo, Hanoi street at night, heavy rain, pedestrian crossing, wet road reflections",
+    "g3": "dashcam photo, narrow Vietnamese alley, parked cars, people walking, daytime",
+    "g4": "dashcam photo, Vietnamese road in dense fog, bus and cars ahead, person on roadside",
+    "g5": "dashcam photo, crowded Vietnamese city street at rush hour, buses, cars, pedestrians",
+}
+os.makedirs("ai_images", exist_ok=True)
+for name, prompt in prompts.items():
+    for i in range(5):
+        pipe(prompt, width=768, height=432).images[0].save(f"ai_images/{name}_{i:02d}.png")
+!zip -r ai_images.zip ai_images</div>
+  <p>Tải <code>ai_images.zip</code> ở thanh Files bên trái, giải nén vào repo. Mẹo: sinh dư (vd 8 ảnh/nhóm) để còn chỗ loại ảnh hỏng. Dùng SD thì tuân thủ giấy phép CreativeML OpenRAIL-M.</p>
+  <div class="note warn"><b>Chốt danh sách ảnh trước khi gán nhãn.</b> Gán xong mà thêm/xoá/đổi tên ảnh thì XML cũ không mở lại được.</div>
+</section>
+
+<!-- BƯỚC 3 -->
+<section id="b3">
+  <h2><span class="n">3</span> Gán nhãn ảnh AI <span class="muted" style="font-size:.9rem;font-weight:400">(25 điểm)</span></h2>
+  <div class="cmd">python scripts/label_ai.py</div>
+  <p>Mở <code>out/label_ai.html</code> bằng trình duyệt, vẽ box cho từng ảnh.</p>
+  <table>
+    <tr><th>Lớp</th><th>Gồm</th></tr>
+    <tr><td><code>person</code></td><td>Người đi bộ, <b>người đang lái</b> xe hai bánh</td></tr>
+    <tr><td><code>car</code></td><td>Ô tô con, xe tải, xe van</td></tr>
+    <tr><td><code>bus</code></td><td>Xe buýt, xe khách</td></tr>
+  </table>
+  <h3>Quy tắc</h3>
+  <ul>
+    <li><b>Không</b> gán box cho bản thân xe máy, xe đạp (nhưng người ngồi trên đó là <code>person</code>).</li>
+    <li>Box sát <b>phần nhìn thấy</b>; mỗi vật một box.</li>
+    <li>Bỏ qua vật quá nhỏ (dưới ~20×20 px).</li>
+    <li>Bật <code>occluded</code> khi vật bị che.</li>
+  </ul>
+  <p>Rà hết ảnh → bấm <b>Tải XML</b> → lưu thành <code>ai_images/boxes.xml</code>. Muốn sửa tiếp:</p>
+  <div class="cmd">python scripts/label_ai.py --resume ai_images/boxes.xml</div>
+  <div class="note">Điểm box chấm theo 3 tiêu chí: <b>đủ</b> (không sót vật), <b>đúng lớp</b>, <b>sát vật</b>. Ảnh đông (G3, G5) tốn thời gian nhất — làm sớm.</div>
+</section>
+
+<!-- BƯỚC 4 -->
+<section id="b4">
+  <h2><span class="n">4</span> Report ảnh AI &amp; nộp bài</h2>
+  <p>Điền <code>report/ai_images.md</code> (10đ):</p>
+  <table>
+    <tr><th>Mục</th><th>Ví dụ nội dung</th></tr>
+    <tr><td>Model / công cụ</td><td>Stable Diffusion 1.5 trên Colab T4, 768×432</td></tr>
+    <tr><td>Prompt</td><td>Liệt kê prompt của từng nhóm G1–G5 (kể cả bản đã sửa, negative prompt)</td></tr>
+    <tr><td>Số ảnh sinh / giữ</td><td>vd sinh 40, giữ 25 (loại 15 vì biến dạng / sai góc)</td></tr>
+    <tr><td>Lỗi thường gặp</td><td>Tay chân méo, chữ biển hiệu vô nghĩa, xe dính nhau, không ra trẻ em, góc không phải dashcam…</td></tr>
+    <tr><td>So với CARLA</td><td>Hơn: bối cảnh VN, đa dạng, chân thực hơn. Kém: không có nhãn tự động, khó kiểm soát vị trí, có lỗi hình học…</td></tr>
+  </table>
+
+  <h3>Nộp</h3>
+  <div class="cmd">git add -A
+git commit -m "Nop bai Day 17"
+git push</div>
+  <ul>
+    <li>Mở repo trên GitHub, kiểm tra thấy đủ file và ảnh hiển thị được.</li>
+    <li>Repo <b>public</b>; không đưa token, mật khẩu, thông tin cá nhân; commit bằng email GitHub noreply.</li>
+    <li>Dán link repo lên LMS <b>trước 12:00 02/12/2026</b>.</li>
+  </ul>
+</section>
+
+<!-- CHECKLIST -->
+<section id="checklist">
+  <h2>Checklist tiến độ</h2>
+  <p class="muted">Tick lưu lại trong trình duyệt này.</p>
+  <div class="progress"><div id="bar"></div></div>
+  <ul class="check" id="cl">
+    <li><label><input type="checkbox"><span>Fork repo (public), clone, <code>pip install -r requirements.txt</code></span></label></li>
+    <li><label><input type="checkbox"><span>Đọc <code>SCENARIO.md</code></span></label></li>
+    <li><label><input type="checkbox"><span>Review ảnh 01–10 (đủ 3 dòng mỗi ảnh)</span></label></li>
+    <li><label><input type="checkbox"><span>Review ảnh 11–20</span></label></li>
+    <li><label><input type="checkbox"><span>Review ảnh 21–30</span></label></li>
+    <li><label><input type="checkbox"><span>Nhận xét riêng từng ảnh, có đối chiếu S-01</span></label></li>
+    <li><label><input type="checkbox"><span>Tổng kết cả lô: 3 vấn đề lặp lại, tình huống thiếu, đề xuất lần chạy sau</span></label></li>
+    <li><label><input type="checkbox"><span>Sinh ảnh AI, loại ảnh hỏng, ghi số ảnh đã loại</span></label></li>
+    <li><label><input type="checkbox"><span>20–30 ảnh trong <code>ai_images/</code>, đủ G1–G5, mỗi nhóm ≥ 4, đặt tên đúng</span></label></li>
+    <li><label><input type="checkbox"><span>Gán box <code>person</code>/<code>car</code>/<code>bus</code>, lưu <code>ai_images/boxes.xml</code></span></label></li>
+    <li><label><input type="checkbox"><span>Điền <code>report/ai_images.md</code></span></label></li>
+    <li><label><input type="checkbox"><span><code>git push</code>, mở GitHub thấy đủ file</span></label></li>
+    <li><label><input type="checkbox"><span>Repo public, không có token / thông tin cá nhân</span></label></li>
+    <li><label><input type="checkbox"><span>Dán link repo lên LMS trước hạn</span></label></li>
+  </ul>
+</section>
+
+</div>
+<script>
+  // copy buttons
+  document.querySelectorAll('.cmd').forEach(function(el){
+    var b=document.createElement('button'); b.textContent='Copy';
+    b.onclick=function(){
+      var t=el.firstChild.textContent;
+      navigator.clipboard.writeText(t).then(function(){b.textContent='Đã copy';setTimeout(function(){b.textContent='Copy'},1200)});
+    };
+    el.appendChild(b);
+  });
+  // checklist persistence
+  var KEY='day17-checklist', boxes=[].slice.call(document.querySelectorAll('#cl input'));
+  var saved={}; try{saved=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+  function upd(){
+    var done=boxes.filter(function(b){return b.checked}).length;
+    document.getElementById('bar').style.width=(100*done/boxes.length)+'%';
+  }
+  boxes.forEach(function(b,i){
+    b.checked=!!saved[i];
+    b.onchange=function(){saved[i]=b.checked;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){};upd()};
+  });
+  upd();
+</script>
+</body>
+</html>

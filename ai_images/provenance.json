@@ -1,0 +1,626 @@
+[
+ {
+  "file": "g1_01.png",
+  "group": "g1",
+  "prompt": "child stepping out from behind a parked yellow city bus on a Vietnamese residential street, motorbikes parked on sidewalk, daytime, realistic dashcam photo, forward-facing camera mounted on car hood, eye level, wide angle, photorealistic, sharp focus, 4k",
+  "negative": "cartoon, illustration, painting, 3d render, anime, deformed, distorted body, extra limbs, missing legs, warped wheels, melted car, duplicate, blurry, lowres, watermark, text, logo, aerial view, top-down view",
+  "seed": 1800,
+  "steps": 20,
+  "guidance": 7.5,
+  "size": [
+   768,
+   432
+  ],
+  "model": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+  "scheduler": "DPMSolverMultistep",
+  "device": "CPU float32",
+  "kept": true
+ },
+ {
+  "file": "g1_02.png",
+  "group": "g1",
+  "prompt": "small schoolboy running into the road from behind a stopped bus in Vietnam, narrow street with shophouses, afternoon, realistic dashcam photo, forward-facing camera mounted on car hood, eye level, wide angle, photorealistic, sharp focus, 4k",
+  "negative": "cartoon, illustration, painting, 3d render, anime, deformed, distorted body, extra limbs, missing legs, warped wheels, melted car, duplicate, blurry, lowres, watermark, text, logo, aerial view, top-down view",
+  "seed": 1801,
+  "steps": 6,
+  "guidance": 1.5,
+  "size": [
+   768,
+   432
+  ],
+  "model": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+  "scheduler": "LCM + lcm-lora-sdv1-5",
+  "device": "CPU float32",
+  "kept": false,
+  "reject_reason": "không có trẻ em/xe buýt"
+ },
+ {
+  "file": "g1_03.png",
+  "group": "g1",
+  "prompt": "child stepping out from behind a parked yellow city bus on a Vietnamese residential street, motorbikes parked on sidewalk, daytime, realistic dashcam photo, forward-facing camera mounted on car hood, eye level, wide angle, photorealistic, sharp focus, 4k",
+  "negative": "cartoon, illustration, painting, 3d render, anime, deformed, distorted body, extra limbs, missing legs, warped wheels, melted car, duplicate, blurry, lowres, watermark, text, logo, aerial view, top-down view",
+  "seed": 1802,
+  "steps": 6,
+  "guidance": 1.5,
+  "size": [
+   768,
+   432
+  ],
+  "model": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+  "scheduler": "LCM + lcm-lora-sdv1-5",
+  "device": "CPU float32",
+  "kept": true
+ },
+ {
+  "file": "g1_04.png",
+  "group": "g1",
+  "prompt": "small schoolboy running into the road from behind a stopped bus in Vietnam, narrow street with shophouses, afternoon, realistic dashcam photo, forward-facing camera mounted on car hood, eye level, wide angle, photorealistic, sharp focus, 4k",
+  "negative": "cartoon, illustration, painting, 3d render, anime, deformed, distorted body, extra limbs, missing legs, warped wheels, melted car, duplicate, blurry, lowres, watermark, text, logo, aerial view, top-down view",
+  "seed": 1803,
+  "steps": 6,
+  "guidance": 1.5,
+  "size": [
+   768,
+   432
+  ],
+  "model": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+  "scheduler": "LCM + lcm-lora-sdv1-5",
+  "device": "CPU float32",
+  "kept": true
+ },
+ {
+  "file": "g1_05.png",
+  "group": "g1",
+  "prompt": "child stepping out from behind a parked yellow city bus on a Vietnamese residential street, motorbikes parked on sidewalk, daytime, realistic dashcam photo, forward-facing camera mounted on car hood, eye level, wide angle, photorealistic, sharp focus, 4k",
+  "negative": "cartoon, illustration, painting, 3d render, anime, deformed, distorted body, extra limbs, missing legs, warped wheels, melted car, duplicate, blurry, lowres, watermark, text, logo, aerial view, top-down view",
+  "seed": 1804,
+  "steps": 6,
+  "guidance": 1.5,
+  "size": [
+   768,
+   432
+  ],
+  "model": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+  "scheduler": "LCM + lcm-lora-sdv1-5",
+  "device": "CPU float32",
+  "kept": true
+ },
+ {
+  "file": "g1_06.png",
+  "group": "g1",
+  "prompt": "small schoolboy running into the road from behind a stopped bus in Vietnam, narrow street with shophouses, afternoon, realistic dashcam photo, forward-facing camera mounted on car hood, eye level, wide angle, photorealistic, sharp focus, 4k",
+  "negative": "cartoon, illustration, painting, 3d render, anime, deformed, distorted body, extra limbs, missing legs, warped wheels, melted car, duplicate, blurry, lowres, watermark, text, logo, aerial view, top-down view",
+  "seed": 1805,
+  "steps": 6,
+  "guidance": 1.5,
+  "size": [
+   768,
+   432
+  ],
+  "model": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+  "scheduler": "LCM + lcm-lora-sdv1-5",
+  "device": "CPU float32",
+  "kept": true
+ },
+ {
+  "file": "g2_01.png",
+  "group": "g2",
+  "prompt": "Hanoi street at night, heavy rain, pedestrian with umbrella crossing the road in front of the car, wet road reflections, street lights, realistic dashcam photo, forward-facing camera mounted on car hood, eye level, wide angle, photorealistic, sharp focus, 4k",
+  "negative": "cartoon, illustration, painting, 3d render, anime, deformed, distorted body, extra limbs, missing legs, warped wheels, melted car, duplicate, blurry, lowres, watermark, text, logo, aerial view, top-down view",
+  "seed": 1900,
+  "steps": 6,
+  "guidance": 1.5,
+  "size": [
+   768,
+   432
+  ],
+  "model": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+  "scheduler": "LCM + lcm-lora-sdv1-5",
+  "device": "CPU float32",
+  "kept": false,
+  "reject_reason": "không có vật nào"
+ },
+ {
+  "file": "g2_02.png",
+  "group": "g2",
+  "prompt": "rainy night in Ho Chi Minh City, person in raincoat crossing street at crosswalk, cars and a bus ahead, glowing reflections on wet asphalt, realistic dashcam photo, forward-facing camera mounted on car hood, eye level, wide angle, photorealistic, sharp focus, 4k",
+  "negative": "cartoon, illustration, painting, 3d render, anime, deformed, distorted body, extra limbs, missing legs, warped wheels, melted car, duplicate, blurry, lowres, watermark, text, logo, aerial view, top-down view",
+  "seed": 1901,
+  "steps": 6,
+  "guidance": 1.5,
+  "size": [
+   768,
+   432
+  ],
+  "model": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+  "scheduler": "LCM + lcm-lora-sdv1-5",
+  "device": "CPU float32",
+  "kept": true
+ },
+ {
+  "file": "g2_03.png",
+  "group": "g2",
+  "prompt": "Hanoi street at night, heavy rain, pedestrian with umbrella crossing the road in front of the car, wet road reflections, street lights, realistic dashcam photo, forward-facing camera mounted on car hood, eye level, wide angle, photorealistic, sharp focus, 4k",
+  "negative": "cartoon, illustration, painting, 3d render, anime, deformed, distorted body, extra limbs, missing legs, warped wheels, melted car, duplicate, blurry, lowres, watermark, text, logo, aerial view, top-down view",
+  "seed": 1902,
+  "steps": 6,
+  "guidance": 1.5,
+  "size": [
+   768,
+   432
+  ],
+  "model": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+  "scheduler": "LCM + lcm-lora-sdv1-5",
+  "device": "CPU float32",
+  "kept": true
+ },
+ {
+  "file": "g2_04.png",
+  "group": "g2",
+  "prompt": "rainy night in Ho Chi Minh City, person in raincoat crossing street at crosswalk, cars and a bus ahead, glowing reflections on wet asphalt, realistic dashcam photo, forward-facing camera mounted on car hood, eye level, wide angle, photorealistic, sharp focus, 4k",
+  "negative": "cartoon, illustration, painting, 3d render, anime, deformed, distorted body, extra limbs, missing legs, warped wheels, melted car, duplicate, blurry, lowres, watermark, text, logo, aerial view, top-down view",
+  "seed": 1903,
+  "steps": 6,
+  "guidance": 1.5,
+  "size": [
+   768,
+   432
+  ],
+  "model": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+  "scheduler": "LCM + lcm-lora-sdv1-5",
+  "device": "CPU float32",
+  "kept": true
+ },
+ {
+  "file": "g2_05.png",
+  "group": "g2",
+  "prompt": "Hanoi street at night, heavy rain, pedestrian with umbrella crossing the road in front of the car, wet road reflections, street lights, realistic dashcam photo, forward-facing camera mounted on car hood, eye level, wide angle, photorealistic, sharp focus, 4k",
+  "negative": "cartoon, illustration, painting, 3d render, anime, deformed, distorted body, extra limbs, missing legs, warped wheels, melted car, duplicate, blurry, lowres, watermark, text, logo, aerial view, top-down view",
+  "seed": 1904,
+  "steps": 6,
+  "guidance": 1.5,
+  "size": [
+   768,
+   432
+  ],
+  "model": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+  "scheduler": "LCM + lcm-lora-sdv1-5",
+  "device": "CPU float32",
+  "kept": true
+ },
+ {
+  "file": "g2_06.png",
+  "group": "g2",
+  "prompt": "rainy night in Ho Chi Minh City, person in raincoat crossing street at crosswalk, cars and a bus ahead, glowing reflections on wet asphalt, realistic dashcam photo, forward-facing camera mounted on car hood, eye level, wide angle, photorealistic, sharp focus, 4k",
+  "negative": "cartoon, illustration, painting, 3d render, anime, deformed, distorted body, extra limbs, missing legs, warped wheels, melted car, duplicate, blurry, lowres, watermark, text, logo, aerial view, top-down view",
+  "seed": 1905,
+  "steps": 6,
+  "guidance": 1.5,
+  "size": [
+   768,
+   432
+  ],
+  "model": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+  "scheduler": "LCM + lcm-lora-sdv1-5",
+  "device": "CPU float32",
+  "kept": true
+ },
+ {
+  "file": "g3_01.png",
+  "group": "g3",
+  "prompt": "narrow Vietnamese alley, parked cars along the wall, several people walking, daytime, tube houses, electric wires overhead, realistic dashcam photo, forward-facing camera mounted on car hood, eye level, wide angle, photorealistic, sharp focus, 4k",
+  "negative": "cartoon, illustration, painting, 3d render, anime, deformed, distorted body, extra limbs, missing legs, warped wheels, melted car, duplicate, blurry, lowres, watermark, text, logo, aerial view, top-down view",
+  "seed": 2000,
+  "steps": 6,
+  "guidance": 1.5,
+  "size": [
+   768,
+   432
+  ],
+  "model": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+  "scheduler": "LCM + lcm-lora-sdv1-5",
+  "device": "CPU float32",
+  "kept": false,
+  "reject_reason": "người quá nhỏ"
+ },
+ {
+  "file": "g3_02.png",
+  "group": "g3",
+  "prompt": "busy small street in Hanoi old quarter, parked car and van, pedestrians and street vendors, bright daylight, realistic dashcam photo, forward-facing camera mounted on car hood, eye level, wide angle, photorealistic, sharp focus, 4k",
+  "negative": "cartoon, illustration, painting, 3d render, anime, deformed, distorted body, extra limbs, missing legs, warped wheels, melted car, duplicate, blurry, lowres, watermark, text, logo, aerial view, top-down view",
+  "seed": 2001,
+  "steps": 6,
+  "guidance": 1.5,
+  "size": [
+   768,
+   432
+  ],
+  "model": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+  "scheduler": "LCM + lcm-lora-sdv1-5",
+  "device": "CPU float32",
+  "kept": true
+ },
+ {
+  "file": "g3_03.png",
+  "group": "g3",
+  "prompt": "narrow Vietnamese alley, parked cars along the wall, several people walking, daytime, tube houses, electric wires overhead, realistic dashcam photo, forward-facing camera mounted on car hood, eye level, wide angle, photorealistic, sharp focus, 4k",
+  "negative": "cartoon, illustration, painting, 3d render, anime, deformed, distorted body, extra limbs, missing legs, warped wheels, melted car, duplicate, blurry, lowres, watermark, text, logo, aerial view, top-down view",
+  "seed": 2002,
+  "steps": 6,
+  "guidance": 1.5,
+  "size": [
+   768,
+   432
+  ],
+  "model": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+  "scheduler": "LCM + lcm-lora-sdv1-5",
+  "device": "CPU float32",
+  "kept": false,
+  "reject_reason": "phố trống"
+ },
+ {
+  "file": "g3_04.png",
+  "group": "g3",
+  "prompt": "busy small street in Hanoi old quarter, parked car and van, pedestrians and street vendors, bright daylight, realistic dashcam photo, forward-facing camera mounted on car hood, eye level, wide angle, photorealistic, sharp focus, 4k",
+  "negative": "cartoon, illustration, painting, 3d render, anime, deformed, distorted body, extra limbs, missing legs, warped wheels, melted car, duplicate, blurry, lowres, watermark, text, logo, aerial view, top-down view",
+  "seed": 2003,
+  "steps": 6,
+  "guidance": 1.5,
+  "size": [
+   768,
+   432
+  ],
+  "model": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+  "scheduler": "LCM + lcm-lora-sdv1-5",
+  "device": "CPU float32",
+  "kept": true
+ },
+ {
+  "file": "g3_05.png",
+  "group": "g3",
+  "prompt": "narrow Vietnamese alley, parked cars along the wall, several people walking, daytime, tube houses, electric wires overhead, realistic dashcam photo, forward-facing camera mounted on car hood, eye level, wide angle, photorealistic, sharp focus, 4k",
+  "negative": "cartoon, illustration, painting, 3d render, anime, deformed, distorted body, extra limbs, missing legs, warped wheels, melted car, duplicate, blurry, lowres, watermark, text, logo, aerial view, top-down view",
+  "seed": 2004,
+  "steps": 6,
+  "guidance": 1.5,
+  "size": [
+   768,
+   432
+  ],
+  "model": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+  "scheduler": "LCM + lcm-lora-sdv1-5",
+  "device": "CPU float32",
+  "kept": false,
+  "reject_reason": "phố trống"
+ },
+ {
+  "file": "g3_06.png",
+  "group": "g3",
+  "prompt": "busy small street in Hanoi old quarter, parked car and van, pedestrians and street vendors, bright daylight, realistic dashcam photo, forward-facing camera mounted on car hood, eye level, wide angle, photorealistic, sharp focus, 4k",
+  "negative": "cartoon, illustration, painting, 3d render, anime, deformed, distorted body, extra limbs, missing legs, warped wheels, melted car, duplicate, blurry, lowres, watermark, text, logo, aerial view, top-down view",
+  "seed": 2005,
+  "steps": 6,
+  "guidance": 1.5,
+  "size": [
+   768,
+   432
+  ],
+  "model": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+  "scheduler": "LCM + lcm-lora-sdv1-5",
+  "device": "CPU float32",
+  "kept": true
+ },
+ {
+  "file": "g3_07.png",
+  "group": "g3",
+  "prompt": "pedestrians walking right in front of the car in a narrow Vietnamese street, parked cars on both sides close to camera, daytime, realistic dashcam photo, forward-facing camera mounted on car hood, eye level, wide angle, photorealistic, sharp focus, 4k",
+  "negative": "cartoon, illustration, painting, 3d render, anime, deformed, distorted body, extra limbs, missing legs, warped wheels, melted car, duplicate, blurry, lowres, watermark, text, logo, aerial view, top-down view",
+  "seed": 2006,
+  "steps": 6,
+  "guidance": 1.5,
+  "size": [
+   768,
+   432
+  ],
+  "model": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+  "scheduler": "LCM + lcm-lora-sdv1-5",
+  "device": "CPU float32",
+  "kept": true
+ },
+ {
+  "file": "g3_08.png",
+  "group": "g3",
+  "prompt": "close view of people crossing a small Hanoi street between a parked white car and a van, shophouses, daylight, realistic dashcam photo, forward-facing camera mounted on car hood, eye level, wide angle, photorealistic, sharp focus, 4k",
+  "negative": "cartoon, illustration, painting, 3d render, anime, deformed, distorted body, extra limbs, missing legs, warped wheels, melted car, duplicate, blurry, lowres, watermark, text, logo, aerial view, top-down view",
+  "seed": 2007,
+  "steps": 6,
+  "guidance": 1.5,
+  "size": [
+   768,
+   432
+  ],
+  "model": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+  "scheduler": "LCM + lcm-lora-sdv1-5",
+  "device": "CPU float32",
+  "kept": true
+ },
+ {
+  "file": "g4_01.png",
+  "group": "g4",
+  "prompt": "Vietnamese highway in dense fog, a bus and cars ahead with tail lights, person walking on the roadside, early morning, realistic dashcam photo, forward-facing camera mounted on car hood, eye level, wide angle, photorealistic, sharp focus, 4k",
+  "negative": "cartoon, illustration, painting, 3d render, anime, deformed, distorted body, extra limbs, missing legs, warped wheels, melted car, duplicate, blurry, lowres, watermark, text, logo, aerial view, top-down view",
+  "seed": 2100,
+  "steps": 6,
+  "guidance": 1.5,
+  "size": [
+   768,
+   432
+  ],
+  "model": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+  "scheduler": "LCM + lcm-lora-sdv1-5",
+  "device": "CPU float32",
+  "kept": false,
+  "reject_reason": "đường trống"
+ },
+ {
+  "file": "g4_02.png",
+  "group": "g4",
+  "prompt": "Vietnamese city road at sunset, strong backlight sun glare, silhouettes of pedestrians crossing, cars and a bus ahead, realistic dashcam photo, forward-facing camera mounted on car hood, eye level, wide angle, photorealistic, sharp focus, 4k",
+  "negative": "cartoon, illustration, painting, 3d render, anime, deformed, distorted body, extra limbs, missing legs, warped wheels, melted car, duplicate, blurry, lowres, watermark, text, logo, aerial view, top-down view",
+  "seed": 2101,
+  "steps": 6,
+  "guidance": 1.5,
+  "size": [
+   768,
+   432
+  ],
+  "model": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+  "scheduler": "LCM + lcm-lora-sdv1-5",
+  "device": "CPU float32",
+  "kept": false,
+  "reject_reason": "chỉ có xe rất nhỏ"
+ },
+ {
+  "file": "g4_03.png",
+  "group": "g4",
+  "prompt": "Vietnamese highway in dense fog, a bus and cars ahead with tail lights, person walking on the roadside, early morning, realistic dashcam photo, forward-facing camera mounted on car hood, eye level, wide angle, photorealistic, sharp focus, 4k",
+  "negative": "cartoon, illustration, painting, 3d render, anime, deformed, distorted body, extra limbs, missing legs, warped wheels, melted car, duplicate, blurry, lowres, watermark, text, logo, aerial view, top-down view",
+  "seed": 2102,
+  "steps": 6,
+  "guidance": 1.5,
+  "size": [
+   768,
+   432
+  ],
+  "model": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+  "scheduler": "LCM + lcm-lora-sdv1-5",
+  "device": "CPU float32",
+  "kept": false,
+  "reject_reason": "xe chỉ là 2 đốm đèn < 20 px, không có vật để gán"
+ },
+ {
+  "file": "g4_04.png",
+  "group": "g4",
+  "prompt": "Vietnamese city road at sunset, strong backlight sun glare, silhouettes of pedestrians crossing, cars and a bus ahead, realistic dashcam photo, forward-facing camera mounted on car hood, eye level, wide angle, photorealistic, sharp focus, 4k",
+  "negative": "cartoon, illustration, painting, 3d render, anime, deformed, distorted body, extra limbs, missing legs, warped wheels, melted car, duplicate, blurry, lowres, watermark, text, logo, aerial view, top-down view",
+  "seed": 2103,
+  "steps": 6,
+  "guidance": 1.5,
+  "size": [
+   768,
+   432
+  ],
+  "model": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+  "scheduler": "LCM + lcm-lora-sdv1-5",
+  "device": "CPU float32",
+  "kept": false,
+  "reject_reason": "đường trống"
+ },
+ {
+  "file": "g4_05.png",
+  "group": "g4",
+  "prompt": "Vietnamese highway in dense fog, a bus and cars ahead with tail lights, person walking on the roadside, early morning, realistic dashcam photo, forward-facing camera mounted on car hood, eye level, wide angle, photorealistic, sharp focus, 4k",
+  "negative": "cartoon, illustration, painting, 3d render, anime, deformed, distorted body, extra limbs, missing legs, warped wheels, melted car, duplicate, blurry, lowres, watermark, text, logo, aerial view, top-down view",
+  "seed": 2104,
+  "steps": 6,
+  "guidance": 1.5,
+  "size": [
+   768,
+   432
+  ],
+  "model": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+  "scheduler": "LCM + lcm-lora-sdv1-5",
+  "device": "CPU float32",
+  "kept": true
+ },
+ {
+  "file": "g4_06.png",
+  "group": "g4",
+  "prompt": "Vietnamese city road at sunset, strong backlight sun glare, silhouettes of pedestrians crossing, cars and a bus ahead, realistic dashcam photo, forward-facing camera mounted on car hood, eye level, wide angle, photorealistic, sharp focus, 4k",
+  "negative": "cartoon, illustration, painting, 3d render, anime, deformed, distorted body, extra limbs, missing legs, warped wheels, melted car, duplicate, blurry, lowres, watermark, text, logo, aerial view, top-down view",
+  "seed": 2105,
+  "steps": 6,
+  "guidance": 1.5,
+  "size": [
+   768,
+   432
+  ],
+  "model": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+  "scheduler": "LCM + lcm-lora-sdv1-5",
+  "device": "CPU float32",
+  "kept": false,
+  "reject_reason": "đường trống"
+ },
+ {
+  "file": "g4_07.png",
+  "group": "g4",
+  "prompt": "Vietnamese city street in dense fog, a city bus close ahead with tail lights on, pedestrians crossing the road in the fog in front of the car, realistic dashcam photo, forward-facing camera mounted on car hood, eye level, wide angle, photorealistic, sharp focus, 4k",
+  "negative": "cartoon, illustration, painting, 3d render, anime, deformed, distorted body, extra limbs, missing legs, warped wheels, melted car, duplicate, blurry, lowres, watermark, text, logo, aerial view, top-down view",
+  "seed": 2106,
+  "steps": 6,
+  "guidance": 1.5,
+  "size": [
+   768,
+   432
+  ],
+  "model": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+  "scheduler": "LCM + lcm-lora-sdv1-5",
+  "device": "CPU float32",
+  "kept": true
+ },
+ {
+  "file": "g4_08.png",
+  "group": "g4",
+  "prompt": "Vietnamese city street at sunset with strong sun glare, pedestrians crossing the zebra crossing right in front of the car, a bus and cars waiting nearby, realistic dashcam photo, forward-facing camera mounted on car hood, eye level, wide angle, photorealistic, sharp focus, 4k",
+  "negative": "cartoon, illustration, painting, 3d render, anime, deformed, distorted body, extra limbs, missing legs, warped wheels, melted car, duplicate, blurry, lowres, watermark, text, logo, aerial view, top-down view",
+  "seed": 2107,
+  "steps": 6,
+  "guidance": 1.5,
+  "size": [
+   768,
+   432
+  ],
+  "model": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+  "scheduler": "LCM + lcm-lora-sdv1-5",
+  "device": "CPU float32",
+  "kept": true
+ },
+ {
+  "file": "g4_09.png",
+  "group": "g4",
+  "prompt": "Vietnamese city street in dense fog, a city bus close ahead with tail lights on, pedestrians crossing the road in the fog in front of the car, realistic dashcam photo, forward-facing camera mounted on car hood, eye level, wide angle, photorealistic, sharp focus, 4k",
+  "negative": "cartoon, illustration, painting, 3d render, anime, deformed, distorted body, extra limbs, missing legs, warped wheels, melted car, duplicate, blurry, lowres, watermark, text, logo, aerial view, top-down view",
+  "seed": 2108,
+  "steps": 6,
+  "guidance": 1.5,
+  "size": [
+   768,
+   432
+  ],
+  "model": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+  "scheduler": "LCM + lcm-lora-sdv1-5",
+  "device": "CPU float32",
+  "kept": false,
+  "reject_reason": "chỉ có đèn, không có vật"
+ },
+ {
+  "file": "g4_10.png",
+  "group": "g4",
+  "prompt": "Vietnamese city street at sunset with strong sun glare, pedestrians crossing the zebra crossing right in front of the car, a bus and cars waiting nearby, realistic dashcam photo, forward-facing camera mounted on car hood, eye level, wide angle, photorealistic, sharp focus, 4k",
+  "negative": "cartoon, illustration, painting, 3d render, anime, deformed, distorted body, extra limbs, missing legs, warped wheels, melted car, duplicate, blurry, lowres, watermark, text, logo, aerial view, top-down view",
+  "seed": 2109,
+  "steps": 6,
+  "guidance": 1.5,
+  "size": [
+   768,
+   432
+  ],
+  "model": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+  "scheduler": "LCM + lcm-lora-sdv1-5",
+  "device": "CPU float32",
+  "kept": true
+ },
+ {
+  "file": "g5_01.png",
+  "group": "g5",
+  "prompt": "crowded Vietnamese city street at rush hour, city buses, cars, many pedestrians and motorbike riders, evening, realistic dashcam photo, forward-facing camera mounted on car hood, eye level, wide angle, photorealistic, sharp focus, 4k",
+  "negative": "cartoon, illustration, painting, 3d render, anime, deformed, distorted body, extra limbs, missing legs, warped wheels, melted car, duplicate, blurry, lowres, watermark, text, logo, aerial view, top-down view",
+  "seed": 2200,
+  "steps": 6,
+  "guidance": 1.5,
+  "size": [
+   768,
+   432
+  ],
+  "model": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+  "scheduler": "LCM + lcm-lora-sdv1-5",
+  "device": "CPU float32",
+  "kept": true
+ },
+ {
+  "file": "g5_02.png",
+  "group": "g5",
+  "prompt": "traffic jam in Ho Chi Minh City at rush hour, bus in front, cars on both sides, people crossing between vehicles, realistic dashcam photo, forward-facing camera mounted on car hood, eye level, wide angle, photorealistic, sharp focus, 4k",
+  "negative": "cartoon, illustration, painting, 3d render, anime, deformed, distorted body, extra limbs, missing legs, warped wheels, melted car, duplicate, blurry, lowres, watermark, text, logo, aerial view, top-down view",
+  "seed": 2201,
+  "steps": 6,
+  "guidance": 1.5,
+  "size": [
+   768,
+   432
+  ],
+  "model": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+  "scheduler": "LCM + lcm-lora-sdv1-5",
+  "device": "CPU float32",
+  "kept": true
+ },
+ {
+  "file": "g5_03.png",
+  "group": "g5",
+  "prompt": "crowded Vietnamese city street at rush hour, city buses, cars, many pedestrians and motorbike riders, evening, realistic dashcam photo, forward-facing camera mounted on car hood, eye level, wide angle, photorealistic, sharp focus, 4k",
+  "negative": "cartoon, illustration, painting, 3d render, anime, deformed, distorted body, extra limbs, missing legs, warped wheels, melted car, duplicate, blurry, lowres, watermark, text, logo, aerial view, top-down view",
+  "seed": 2202,
+  "steps": 6,
+  "guidance": 1.5,
+  "size": [
+   768,
+   432
+  ],
+  "model": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+  "scheduler": "LCM + lcm-lora-sdv1-5",
+  "device": "CPU float32",
+  "kept": true
+ },
+ {
+  "file": "g5_04.png",
+  "group": "g5",
+  "prompt": "traffic jam in Ho Chi Minh City at rush hour, bus in front, cars on both sides, people crossing between vehicles, realistic dashcam photo, forward-facing camera mounted on car hood, eye level, wide angle, photorealistic, sharp focus, 4k",
+  "negative": "cartoon, illustration, painting, 3d render, anime, deformed, distorted body, extra limbs, missing legs, warped wheels, melted car, duplicate, blurry, lowres, watermark, text, logo, aerial view, top-down view",
+  "seed": 2203,
+  "steps": 6,
+  "guidance": 1.5,
+  "size": [
+   768,
+   432
+  ],
+  "model": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+  "scheduler": "LCM + lcm-lora-sdv1-5",
+  "device": "CPU float32",
+  "kept": true
+ },
+ {
+  "file": "g5_05.png",
+  "group": "g5",
+  "prompt": "crowded Vietnamese city street at rush hour, city buses, cars, many pedestrians and motorbike riders, evening, realistic dashcam photo, forward-facing camera mounted on car hood, eye level, wide angle, photorealistic, sharp focus, 4k",
+  "negative": "cartoon, illustration, painting, 3d render, anime, deformed, distorted body, extra limbs, missing legs, warped wheels, melted car, duplicate, blurry, lowres, watermark, text, logo, aerial view, top-down view",
+  "seed": 2204,
+  "steps": 6,
+  "guidance": 1.5,
+  "size": [
+   768,
+   432
+  ],
+  "model": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+  "scheduler": "LCM + lcm-lora-sdv1-5",
+  "device": "CPU float32",
+  "kept": false,
+  "reject_reason": "chỉ có vệt đèn"
+ },
+ {
+  "file": "g5_06.png",
+  "group": "g5",
+  "prompt": "traffic jam in Ho Chi Minh City at rush hour, bus in front, cars on both sides, people crossing between vehicles, realistic dashcam photo, forward-facing camera mounted on car hood, eye level, wide angle, photorealistic, sharp focus, 4k",
+  "negative": "cartoon, illustration, painting, 3d render, anime, deformed, distorted body, extra limbs, missing legs, warped wheels, melted car, duplicate, blurry, lowres, watermark, text, logo, aerial view, top-down view",
+  "seed": 2205,
+  "steps": 6,
+  "guidance": 1.5,
+  "size": [
+   768,
+   432
+  ],
+  "model": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+  "scheduler": "LCM + lcm-lora-sdv1-5",
+  "device": "CPU float32",
+  "kept": true
+ }
+]
